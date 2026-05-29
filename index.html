@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACCA F2 - Management Accounting | Study Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-icon">📊</span>
+                    <div>
+                        <h1>ACCA F2 / MA</h1>
+                        <p>Management Accounting - Study Dashboard</p>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="streak-badge" id="streakBadge">
+                    <span class="streak-fire">🔥</span>
+                    <span id="streakCount">0</span> kun ketma-ket
+                </div>
+                <div class="exam-countdown" id="examCountdown">
+                    <span class="countdown-label">Imtihonga:</span>
+                    <span class="countdown-days" id="daysLeft">--</span> kun qoldi
+                </div>
+                <button class="btn-settings" id="settingsBtn" title="Sozlamalar">⚙️</button>
+            </div>
+        </header>
+
+        <!-- Stats Overview -->
+        <section class="stats-overview">
+            <div class="stat-card overall">
+                <div class="stat-ring">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="ring-bg" cx="50" cy="50" r="42"/>
+                        <circle class="ring-fill" id="overallRing" cx="50" cy="50" r="42" 
+                            stroke-dasharray="263.89" stroke-dashoffset="263.89"/>
+                    </svg>
+                    <span class="ring-text" id="overallPercent">0%</span>
+                </div>
+                <div class="stat-info">
+                    <h3>Umumiy Progress</h3>
+                    <p id="completedChapters">0 / 17 bob tugallangan</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📖</div>
+                <div class="stat-info">
+                    <h3 id="studyHours">0 soat</h3>
+                    <p>Jami o'qish vaqti</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <h3 id="topicsCompleted">0 / 85</h3>
+                    <p>Mavzular o'tildi</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-info">
+                    <h3 id="practiceScore">--</h3>
+                    <p>O'rtacha test ball</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Study Timer -->
+        <section class="timer-section">
+            <div class="timer-card">
+                <h3>⏱️ O'qish Taymeri</h3>
+                <div class="timer-display">
+                    <span id="timerDisplay">00:00:00</span>
+                </div>
+                <div class="timer-controls">
+                    <button class="btn btn-start" id="timerStart">▶ Boshlash</button>
+                    <button class="btn btn-pause" id="timerPause" disabled>⏸ Pauza</button>
+                    <button class="btn btn-reset" id="timerReset">🔄 Qayta</button>
+                </div>
+                <div class="timer-session">
+                    <label>Bob tanlang:</label>
+                    <select id="timerChapterSelect"></select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Syllabus Sections -->
+        <section class="syllabus-sections">
+            <h2>📚 Syllabus Bo'limlari</h2>
+            <div class="sections-grid" id="sectionsGrid"></div>
+        </section>
+
+        <!-- Chapters Detail -->
+        <section class="chapters-section">
+            <h2>📋 Boblar va Mavzular</h2>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">Hammasi</button>
+                <button class="filter-btn" data-filter="not-started">Boshlanmagan</button>
+                <button class="filter-btn" data-filter="in-progress">Jarayonda</button>
+                <button class="filter-btn" data-filter="completed">Tugallangan</button>
+            </div>
+            <div class="chapters-list" id="chaptersList"></div>
+        </section>
+
+        <!-- Weekly Plan -->
+        <section class="weekly-plan">
+            <h2>📅 Haftalik Reja</h2>
+            <div class="week-grid" id="weekGrid"></div>
+        </section>
+
+        <!-- Notes Section -->
+        <section class="notes-section">
+            <h2>📝 Eslatmalar</h2>
+            <div class="notes-container">
+                <textarea id="notesInput" placeholder="Bu yerga eslatmalaringizni yozing..."></textarea>
+                <button class="btn btn-save-note" id="saveNote">💾 Saqlash</button>
+            </div>
+            <div class="saved-notes" id="savedNotes"></div>
+        </section>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <h2>⚙️ Sozlamalar</h2>
+            <div class="setting-group">
+                <label>Imtihon sanasi:</label>
+                <input type="date" id="examDate">
+            </div>
+            <div class="setting-group">
+                <label>Kunlik o'qish maqsadi (soat):</label>
+                <input type="number" id="dailyGoal" min="0.5" max="12" step="0.5" value="2">
+            </div>
+            <div class="setting-group">
+                <label>Ma'lumotlarni tozalash:</label>
+                <button class="btn btn-danger" id="resetAllData">🗑️ Hammasi o'chirilsin</button>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" id="saveSettings">Saqlash</button>
+                <button class="btn btn-secondary" id="closeSettings">Yopish</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
